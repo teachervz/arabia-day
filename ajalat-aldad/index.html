@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عجلة الضاد</title>
+<meta name="claude:search" content="لعبة تعليمية عربية: عجلة تحديات كبيرة تدور وتقف عشوائيًا على واحد من ثمانية تحديات في الإعراب والشعر والجموع والأخطاء الشائعة والمرادفات والأضداد والبلاغة والثقافة. تجيب الطالبة عن سؤال من أربعة خيارات وتقرأ الشرح وتجمع النقاط. Arabic language quiz game with a spinning prize wheel in emerald and gold.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#04291f;--deep:#07402f;--em:#0f7655;--gold:#dcaa3c;--pale:#f7e3a6;--ivory:#fdf8e8;--ink:#0a3326;--red:#a52a1f;
+--ui:'Readex Pro','Geeza Pro','Segoe UI',Tahoma,sans-serif;--naskh:Amiri,'Geeza Pro','Traditional Arabic',serif;--ruqaa:'Aref Ruqaa',Amiri,'Geeza Pro',serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color:var(--ivory);font:16px/1.65 var(--ui);overflow-x:clip;background:var(--night)}
+#sky{position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 46%,#13805d 0,#07402f 46%,#04291f 85%)}
+#sky svg{width:100%;height:100%;opacity:.17}
+button{font:700 17px/1.3 var(--ui);min-height:46px;border:0;border-radius:12px;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+main{min-height:100%;display:grid;gap:12px 28px;padding:14px 16px 20px;justify-items:center;align-content:center;
+grid-template:"head" "stats" "wheel" "play" / minmax(0,1fr)}
+header{grid-area:head;width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{margin:0;font:700 clamp(38px,9vw,50px)/1.25 var(--ruqaa);color:var(--pale)}
+header p{display:none}
+#snd{flex:none;width:48px;height:48px;padding:11px;background:#0006;border:1px solid #dcaa3c88;border-radius:50%;color:var(--pale)}
+#snd svg{display:block;width:100%}
+#snd[aria-pressed=false] .on,#snd[aria-pressed=true] .off{display:none}
+#stats{grid-area:stats;width:100%;max-width:620px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px}
+dl{display:contents}
+dl div{text-align:center}
+dt{font-size:14px;color:#cfe6d8}
+dd{margin:0;font-weight:700;font-size:24px;line-height:1.3}
+dl div:first-child dd{color:var(--pale)}
+#trail{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+#trail li{width:16px;height:16px;border:2px solid #f7e3a677;transform:rotate(45deg);border-radius:3px}
+#trail .ok{background:var(--gold);border-color:var(--pale)}
+#trail .no{background:#04291f;border-color:#ff9c8a}
+/* العجلة */
+#wheel{grid-area:wheel;position:relative;width:min(calc(100vw - 16px),max(300px,calc(100dvh - 372px)),680px);aspect-ratio:1;direction:ltr;overflow:clip}
+#wheel svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rotor{position:absolute;inset:0;pointer-events:none;will-change:transform}
+#rotor text{font:700 41px var(--ui);text-anchor:middle;direction:rtl}
+#rotor .ic{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+#flap{transform-origin:550px 40px}
+#win{opacity:0}
+.won #win{animation:win .9s ease-in-out}
+@keyframes win{0%,50%,100%{opacity:0}25%,75%{opacity:.5}}
+#hub{position:absolute;inset:38.5%;min-height:0;padding:0;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff3c9,#e6b94e 52%,#a87518);box-shadow:0 0 0 .5vmin #04291f,0 1.2vmin 2.4vmin #0009;color:#07402f;font:700 clamp(46px,13vmin,112px)/1 var(--ruqaa);display:grid;place-items:center}
+#hub span{translate:0 -6%}
+#hub:disabled{cursor:default}
+#play{grid-area:play;min-height:158px;width:100%;max-width:440px;text-align:center}
+.cta{width:100%;min-height:62px;font-size:23px;color:#07301f;background:linear-gradient(#fbe7ac,#dcaa3c);box-shadow:0 6px 0 #8c6112,0 14px 26px #0007;transition:translate .12s,box-shadow .12s}
+.cta:active:not(:disabled){translate:0 5px;box-shadow:0 1px 0 #8c6112}
+.cta:disabled{background:#6f8f6a;color:#04291f;box-shadow:none;cursor:default}
+#say{min-height:28px;margin:12px 0 0;color:var(--pale);font-weight:500}
+fieldset{border:0;margin:10px 0 0;padding:0;display:flex;align-items:center;justify-content:center;gap:8px}
+legend{float:inline-start;padding:0 0 0 8px;font-size:15px}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+fieldset span{display:grid;place-items:center;min-width:50px;height:44px;border:1px solid #dcaa3c88;border-radius:12px;font-weight:700;background:#0003}
+fieldset :checked+span{background:var(--pale);color:var(--ink)}
+fieldset :focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+#stop{background:none;color:#e2f0e6;text-decoration:underline;text-underline-offset:5px;font-weight:500;font-size:16px;padding:0 16px}
+@media(min-width:1000px){
+main{grid-template:"head wheel stats" auto "play wheel stats" auto / minmax(0,1fr) auto minmax(0,1fr);padding:20px 3vw;align-content:center}
+#wheel{width:min(calc(100dvh - 44px),54vw,900px)}
+header{align-self:end;flex-direction:column;align-items:stretch;max-width:320px;gap:6px}
+h1{font-size:clamp(50px,5vw,76px)}
+header p{display:block;margin:10px 0 0;font-size:17px}
+#snd{position:fixed;top:22px;left:22px}
+#play{align-self:start;max-width:320px}
+#stats{align-self:center;max-width:250px;grid-template-columns:1fr;gap:18px}
+dd{font-size:34px}dl div:first-child dd{font-size:84px;line-height:1.1}dt{font-size:16px}
+#trail{gap:10px;max-width:132px;justify-self:center}
+#play{min-height:214px}fieldset{flex-wrap:wrap}legend{width:100%;padding:0;text-align:center}}
+/* النوافذ */
+dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:16px;background:#021a13c9;overflow-y:auto;color:var(--ink)}
+dialog[open]{display:grid}
+dialog::backdrop{background:none}
+.card{margin:auto;width:100%;max-width:720px;background:var(--ivory);border-radius:20px;box-shadow:0 0 0 3px var(--gold),0 0 0 9px #07402f,0 0 0 11px var(--gold),0 30px 70px #000a;overflow:hidden;animation:rise .45s cubic-bezier(.2,1.2,.4,1)}
+@keyframes rise{from{transform:translateY(50px) scale(.94);opacity:0}}
+.card header{max-width:none;background:var(--deep);color:var(--pale);padding:12px 22px;flex-direction:row;align-items:center;justify-content:flex-start}
+.card h2{margin:0;font-size:22px;line-height:1.5}
+.card header svg{width:44px;height:44px;flex:none;fill:none;stroke:var(--gold);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.in{padding:18px 22px 24px}
+#ask{margin:0;font-weight:500}
+#txt{margin:10px 0 18px;font:700 clamp(27px,5.4vw,38px)/1.75 var(--naskh);text-align:center;text-wrap:balance}
+#txt mark{background:none;color:#8a5a00;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.36em}
+#txt.verse{font-size:clamp(22px,4.6vw,31px)}
+#txt small{display:block;font:500 15px/1.6 var(--ui);color:#44604f}
+#txt .b{display:inline-block;min-width:3.2em;border-bottom:3px dotted #8a5a00;line-height:1.2;color:#0c6b4c}
+#opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+#opts button{display:flex;align-items:center;gap:10px;min-height:58px;padding:9px 16px;text-align:start;font-weight:500;background:#fff;color:var(--ink);border:2px solid #b9cdbd}
+#opts button:hover:enabled{border-color:var(--em);background:#eef8f0}
+#opts button:disabled{cursor:default;color:#4c6357}
+#opts .ok:disabled{background:#0f7655;border-color:#0f7655;color:#fff}
+#opts .no:disabled{background:#fff;border-color:var(--red);color:var(--red)}
+#opts b{margin-inline-start:auto;font-size:14px;flex:none}
+#fb{margin-top:16px;padding-top:14px;border-top:2px solid #dcc98e}
+#fb h3{margin:0;font-size:21px;color:#0c6b4c}
+#fb.bad h3{color:var(--red)}
+#fb p{margin:4px 0 18px;font-size:17px;line-height:1.85}
+.spark{position:fixed;left:50%;top:40%;width:14px;height:14px;background:var(--gold);pointer-events:none}
+/* النتائج */
+#end .in{display:grid;gap:20px}
+#sum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 22px;align-items:center}
+#sum strong{font-size:clamp(66px,15vw,104px);line-height:1.1;color:#0c6b4c}
+#sum h2{font:700 clamp(28px,6vw,40px)/1.4 var(--ruqaa)}
+#sum p{margin:0}
+#end h3{margin:0 0 8px;font-size:18px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) auto;gap:12px;align-items:center;padding:4px 0}
+.bar i{display:block;height:14px;background:#dfe7d5;border-radius:7px;overflow:hidden}
+.bar i b{display:block;height:100%;background:linear-gradient(90deg,#0f7655,#17a074)}
+.miss{border-top:1px solid #dcc98e;padding:10px 0}
+.miss q{quotes:none;font:700 21px/1.7 var(--naskh);display:block}
+.miss p{margin:0}
+.miss strong{color:#0c6b4c}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"><svg><defs><pattern id="pt" width="130" height="130" patternUnits="userSpaceOnUse"><path id="ptp" fill="none" stroke="#f7e3a6" stroke-width="1.6"/></pattern></defs><rect width="100%" height="100%" fill="url(#pt)"/></svg></div>
+<main id="game">
+<header>
+<div><h1>عجلة الضاد</h1><p>أديري العجلة، واقبلي التحدي الذي تختاره لكِ، واجمعي النقاط بإجاباتكِ الصحيحة.</p></div>
+<button id="snd" type="button" aria-pressed="true" aria-label="المؤثرات الصوتية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
+</header>
+<section id="stats" aria-label="النتيجة الحالية">
+<dl><div><dt>النقاط</dt><dd id="pts"></dd></div><div><dt>الجولة</dt><dd id="rnd"></dd></div><div><dt>إجابات متتالية</dt><dd id="stk"></dd></div></dl>
+<ul id="trail" aria-hidden="true"></ul>
+</section>
+<div id="wheel">
+<svg viewBox="0 0 1100 1100" aria-hidden="true"><defs>
+<linearGradient id="g" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff0bd"/><stop offset=".5" stop-color="#dcaa3c"/><stop offset="1" stop-color="#8c6112"/></linearGradient>
+<radialGradient id="sh"><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-opacity=".15"/></radialGradient>
+<linearGradient id="gl" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#fff" stop-opacity=".13"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+<ellipse cx="562" cy="590" rx="515" ry="505" fill="#011a12" opacity=".4"/>
+<g id="star"></g></svg>
+<div id="rotor"><svg viewBox="0 0 1100 1100" aria-hidden="true" id="disc"></svg></div>
+<svg viewBox="0 0 1100 1100" aria-hidden="true">
+<circle cx="550" cy="550" r="440" fill="url(#sh)"/><path d="M110 550A440 440 0 01990 550Q550 400 110 550" fill="url(#gl)"/>
+<path id="win" fill="#fff"/>
+<g id="flap"><path d="M556 146L520 46a38 38 0 1172 0z" fill="#011a12" opacity=".45"/><path d="M550 140L512 40a38 38 0 1176 0z" fill="url(#g)" stroke="#6d4a0a" stroke-width="4"/><circle cx="550" cy="30" r="15" fill="#07402f"/></g></svg>
+<button id="hub" type="button" aria-label="أديري العجلة من مركزها" tabindex="-1"><span>ض</span></button>
+</div>
+<div id="play">
+<button class="cta" id="spin" type="button">أديري العجلة</button>
+<p id="say" role="status"></p>
+<fieldset id="lens"><legend>عدد الجولات</legend>
+<label><input type="radio" name="len" id="len5" value="5"><span>٥</span></label>
+<label><input type="radio" name="len" id="len10" value="10" checked><span>١٠</span></label>
+<label><input type="radio" name="len" id="len15" value="15"><span>١٥</span></label></fieldset>
+<button id="stop" type="button" hidden>إنهاء اللعبة وعرض النتيجة</button>
+</div>
+</main>
+<dialog id="quiz" aria-labelledby="cat"><div class="card">
+<header><svg viewBox="-60 -60 120 120" aria-hidden="true" id="qic"></svg><h2 id="cat"></h2></header>
+<div class="in"><p id="ask"></p><p id="txt"></p><div id="opts"></div>
+<div id="fb" hidden><div role="status"><h3 id="fbt"></h3><p id="fbx"></p></div><button class="cta" id="next" type="button"></button></div></div>
+</div></dialog>
+<dialog id="end" aria-labelledby="ttl"><div class="card"><header><h2>نتيجتكِ النهائية</h2></header>
+<div class="in"><div id="sum"></div><section><h3>أداؤكِ في كل تحدٍّ</h3><div id="bars"></div></section><section id="rev"><h3>راجعي هذه الأسئلة</h3><div id="miss"></div></section>
+<button class="cta" id="again" type="button">العبي من جديد</button></div></div></dialog>
+<script>
+{
+// l: سطرا العنوان على العجلة، i: الأيقونة، o: الخيار الأول هو الصحيح دائمًا ويُخلط عند العرض، [ ] يميّز الكلمة المقصودة
+const C=[
+{n:'أعربي الكلمة',l:['أعربي','الكلمة'],i:'M-44 34H44M-14 4C14 2 28-16 18-30S-10-34-6-18 14-8 24-16',a:'ما إعراب الكلمة المميّزة؟',q:[
+{t:'قرأتِ الطالبةُ [القصيدة]',o:['مفعول به منصوب، وعلامة نصبه الفتحة','فاعل مرفوع، وعلامة رفعه الضمة','مضاف إليه مجرور، وعلامة جره الكسرة','نعت مرفوع، وعلامة رفعه الضمة'],e:'القصيدةَ: مفعول به، لأن فعل القراءة وقع عليها. أما الفاعل فهو «الطالبةُ».'},
+{t:'العلمُ [نور]',o:['خبر مرفوع، وعلامة رفعه الضمة','مبتدأ مرفوع، وعلامة رفعه الضمة','مضاف إليه مجرور، وعلامة جره الكسرة','مفعول به منصوب، وعلامة نصبه الفتحة'],e:'نورٌ: خبر المبتدأ «العلمُ»، فهو الذي أتمّ معنى الجملة الاسمية.'},
+{t:'كان الجوُّ [جميلًا]',o:['خبر كان منصوب','حال منصوبة','مفعول به منصوب','تمييز منصوب'],e:'«كان» ترفع المبتدأ اسمًا لها وتنصب الخبر خبرًا لها: الجوُّ اسم كان، وجميلًا خبرها.'},
+{t:'عاد المسافرُ [مبتسمًا]',o:['حال منصوبة','مفعول به منصوب','تمييز منصوب','مفعول مطلق منصوب'],e:'مبتسمًا: حال تبيّن هيئة المسافر عند عودته، ونسأل عنها بـ«كيف»: كيف عاد المسافر؟'},
+{t:'إنَّ [المعلمات] مخلصاتٌ',o:['اسم إنَّ منصوب، وعلامة نصبه الكسرة','اسم إنَّ منصوب، وعلامة نصبه الفتحة','مبتدأ مرفوع، وعلامة رفعه الضمة','اسم مجرور، وعلامة جره الكسرة'],e:'المعلماتِ: جمع مؤنث سالم، وهو يُنصب بالكسرة نيابةً عن الفتحة.'},
+{t:'اشتريتُ عشرينَ [كتابًا]',o:['تمييز منصوب','مفعول به منصوب','حال منصوبة','نعت منصوب'],e:'كتابًا: تمييز أزال إبهام العدد. والمفعول به هو «عشرينَ»، وعلامة نصبه الياء لأنه ملحق بجمع المذكر السالم.'}]},
+{n:'أكملي بيت الشعر',l:['أكملي','بيت الشعر'],i:'M-46-22H-8M8-22H46M-46 4H-8M8 4H46M-46 30H-8M8 30H46',a:'اختاري الكلمة التي تكمل البيت.',q:[
+{v:['على قدرِ أهلِ العزمِ تأتي العزائمُ','وتأتي على قدرِ الكرامِ'],by:'المتنبي',o:['المكارمُ','الغنائمُ','العظائمُ','النسائمُ'],e:'مطلع قصيدة المتنبي في مدح سيف الدولة. والمعنى أن العزائم والمكارم تأتي على قدر أصحابها.'},
+{v:['قُمْ للمعلّمِ وفِّهِ التبجيلا','كادَ المعلّمُ أن يكونَ'],by:'أحمد شوقي',o:['رسولا','جليلا','نبيلا','دليلا'],e:'مطلع قصيدة أحمد شوقي في فضل المعلم، شبّه فيها رسالة المعلم برسالة الرسل في الهداية والتعليم.'},
+{v:['الأمُّ مدرسةٌ إذا أعددتَها','أعددتَ شعبًا طيِّبَ'],by:'حافظ إبراهيم',o:['الأعراقِ','الأخلاقِ','الأذواقِ','الآفاقِ'],e:'الأعراق جمع عِرق، وهو الأصل. أي إن إعداد الأم إعدادٌ لشعب طيب الأصل.'},
+{v:['إذا الشعبُ يومًا أرادَ الحياةَ','فلا بدَّ أن يستجيبَ'],by:'أبو القاسم الشابي',o:['القدرْ','القمرْ','البشرْ','المطرْ'],e:'مطلع قصيدة «إرادة الحياة» للشاعر التونسي أبي القاسم الشابي.'},
+{v:['ما كلُّ ما يتمنّى المرءُ يدركُهُ','تجري الرياحُ بما لا تشتهي'],by:'المتنبي',o:['السفنُ','المدنُ','الفتنُ','المحنُ'],e:'صار الشطر الثاني مثلًا سائرًا، ومعناه أن الأمور لا تسير دائمًا كما نريد.'},
+{v:['أنا البحرُ في أحشائِهِ الدرُّ كامنٌ','فهل ساءلوا الغوّاصَ عن'],by:'حافظ إبراهيم على لسان اللغة العربية',o:['صدفاتي','كلماتي','حسناتي','لغاتي'],e:'شبّه الشاعر العربية ببحر يخفي اللآلئ، فناسب أن يسأل الغواص عن الصَّدَفات التي تحويها.'}]},
+{n:'هاتي جمع الكلمة',l:['هاتي جمع','الكلمة'],i:'M0-40a17 17 0 100 34 17 17 0 000-34M-27 4a17 17 0 100 34 17 17 0 000-34M27 4a17 17 0 100 34 17 17 0 000-34',a:'ما الجمع الصحيح لهذه الكلمة؟',q:[
+{t:'نافذة',o:['نوافذ','منافذ','أنفذة','نفائذ'],e:'نافذة على وزن فاعلة، وجمعها نوافذ على وزن فواعل. أما «منافذ» فجمع مَنفذ.'},
+{t:'دواء',o:['أدوية','أدواء','دوايا','دواوين'],e:'دواء جمعه أدوية على وزن أفعلة. أما «أدواء» فجمع داء، أي المرض، و«دواوين» جمع ديوان.'},
+{t:'مستشفى',o:['مستشفيات','مستشفاوات','مستشفوات','مشافئ'],e:'تُقلب ألف المقصور ياءً عند الجمع إذا كانت رابعة فأكثر: مستشفى، مستشفيات.'},
+{t:'قاضٍ',o:['قضاة','قضايا','أقضية','قواضٍ'],e:'قاضٍ جمعه قُضاة، مثل رامٍ ورُماة. أما «قضايا» فجمع قضية، و«أقضية» جمع قضاء.'},
+{t:'صحراء',o:['صحارى','صحائر','أصحار','صحور'],e:'تُجمع صحراء على صحارى، ويصح كذلك: صحارٍ وصحراوات.'},
+{t:'ذراع',o:['أذرع','ذرائع','أذرعة','ذروع'],e:'ذراع جمعها أذرُع على وزن أفعُل. أما «ذرائع» فجمع ذريعة، أي الوسيلة أو الحجة.'}]},
+{n:'صححي الخطأ الشائع',l:['صححي الخطأ','الشائع'],i:'M-40 4L-12 32 42-30',a:'ما الصواب بدلًا من الكلمة المميّزة؟',q:[
+{t:'سأزوركِ غدًا [إنشاء الله]',o:['إن شاء الله','أن شاء الله','انشاء الله','إنشأ الله'],e:'«إنْ» حرف شرط و«شاء» فعل ماضٍ، فيُكتبان منفصلين. أما «إنشاء» فمصدر أنشأ، أي أوجد أو بنى.'},
+{t:'تعبتُ [لاكنني] أكملتُ العمل',o:['لكنني','لآكنني','لاكنّني','لكينني'],e:'تُنطق الألف بعد اللام في «لكنّ» و«لكنْ» ولا تُكتب، مثل: هذا، وذلك.'},
+{t:'حضرَ [ثلاث طلاب]',o:['ثلاثة طلاب','ثلاثة طالبات','ثلاث طالب','ثلاثة طالب'],e:'الأعداد من ثلاثة إلى تسعة تخالف المعدود في التذكير والتأنيث، وتمييزها جمع مجرور: ثلاثةُ طلابٍ، وثلاثُ طالباتٍ.'},
+{t:'الطالبةُ [لم تنسى] واجبها',o:['لم تنسَ','لم تنسا','لم تنسي','لم تنسو'],e:'«لم» تجزم الفعل المضارع، والمعتل الآخر يُجزم بحذف حرف العلة، وتبقى الفتحة دليلًا على الألف المحذوفة.'},
+{t:'أنتِ [تكتبي] بخطٍّ جميل',o:['تكتبين','تكتبِ','تكتبون','تكتبينا'],e:'الفعل من الأفعال الخمسة، ولم يسبقه ناصب ولا جازم، فيُرفع بثبوت النون: أنتِ تكتبينَ.'},
+{t:'[إستخرجت] الباحثةُ النتائج',o:['استخرجت','أستخرجت','آستخرجت','إستخرجة'],e:'همزة الفعل الماضي السداسي همزة وصل، فتُكتب ألفًا بلا همزة: استخرج، استعمل، استقبل.'}]},
+{n:'ما مرادف الكلمة؟',l:['ما مرادف','الكلمة؟'],i:'M-34-14H34M-34 16H34',a:'اختاري الكلمة التي تحمل المعنى نفسه.',q:[
+{t:'الغيث',o:['المطر','السحاب','البرق','الريح'],e:'الغيث هو المطر، ويغلب استعماله في المطر النافع الذي يأتي بعد الحاجة إليه.'},
+{t:'الليث',o:['الأسد','الذئب','النمر','الفهد'],e:'الليث من أسماء الأسد، ومنها أيضًا: الغضنفر، والضرغام، والقسورة.'},
+{t:'الوجل',o:['الخوف','الفرح','الغضب','الكسل'],e:'الوجل هو الخوف والفزع، يقال: وَجِلَ القلبُ، أي خاف.'},
+{t:'السؤدد',o:['السيادة والشرف','السواد والظلمة','الحزن والأسى','الكثرة والزيادة'],e:'السؤدد من سادَ يسود، ومعناه السيادة والمجد وعلو المكانة.'},
+{t:'الدجى',o:['الظلام','الفجر','النجوم','السكون'],e:'الدجى ظلمة الليل، يقال: دجا الليل، أي أظلم.'},
+{t:'جُلّ الوقت',o:['معظم الوقت','بعض الوقت','نصف الوقت','آخر الوقت'],e:'جُلُّ الشيء معظمه وأكثره، وليس كله.'}]},
+{n:'ما ضد الكلمة؟',l:['ما ضد','الكلمة؟'],i:'M-34-14H34M-34 16H34M18-40L-18 42',a:'اختاري الكلمة التي تحمل المعنى المضاد.',q:[
+{t:'العُسر',o:['اليُسر','الضيق','الشدة','الحرج'],e:'العسر هو الصعوبة والشدة، وضده اليسر، أي السهولة.'},
+{t:'الشُّح',o:['الجود','البخل','الفقر','الحرص'],e:'الشح أشد البخل، وضده الجود والكرم.'},
+{t:'الإقدام',o:['الإحجام','الشجاعة','التقدم','الإصرار'],e:'الإقدام هو التقدم بجرأة، والإحجام هو التراجع والكفّ عن الأمر.'},
+{t:'الإسراف',o:['التقتير','التبذير','الثراء','العطاء'],e:'الإسراف مجاوزة الحد في الإنفاق، والتقتير التضييق فيه، والاعتدال وسط بينهما.'},
+{t:'اليقين',o:['الشك','الصدق','العلم','الثقة'],e:'اليقين علم ثابت لا تردد فيه، وضده الشك.'},
+{t:'التواضع',o:['التكبّر','الحياء','اللين','الوقار'],e:'التواضع لين الجانب وترك التعالي على الناس، وضده التكبّر.'}]},
+{n:'تحدي البلاغة',l:['تحدي','البلاغة'],i:'M-38 42L-14 14M-14 14C-30-18 4-40 42-44 40-6 20 22-14 14L22-24',a:'ما اللون البلاغي في هذه العبارة؟',q:[
+{t:'وجهُ الطفلةِ كالبدر',o:['تشبيه','استعارة مكنية','كناية','طباق'],e:'اجتمع المشبه «وجه الطفلة» والأداة «الكاف» والمشبه به «البدر»، فالعبارة تشبيه.'},
+{t:'ابتسمتِ الحديقةُ لزائراتها',o:['استعارة مكنية','استعارة تصريحية','تشبيه بليغ','جناس'],e:'شُبّهت الحديقة بإنسان يبتسم، وحُذف المشبه به وبقي ما يدل عليه وهو الابتسام، فهي استعارة مكنية.'},
+{t:'العلمُ ينفعُ في السرِّ والعلن',o:['طباق','جناس','سجع','تورية'],e:'الطباق هو الجمع بين كلمة وضدها في الكلام، وهما هنا: السر والعلن.'},
+{t:'جارتُنا كثيرةُ الرماد',a:'عمَّ تُكنّي العرب بهذه العبارة؟',o:['الكرم','الفقر','الإهمال','الحزن'],e:'كناية عن الكرم: كثرة الرماد تدل على كثرة إيقاد النار، وهي تدل على كثرة الطبخ للضيوف.'},
+{t:'صلّيتُ المغربَ في بلادِ المغرب',o:['جناس تام','جناس ناقص','طباق','سجع'],e:'اتفقت الكلمتان في اللفظ تمامًا واختلفتا في المعنى: الأولى صلاة المغرب، والثانية بلد المغرب.'},
+{t:'الكتابُ صديقٌ',o:['تشبيه بليغ','استعارة تصريحية','كناية','مقابلة'],e:'ذُكر المشبه «الكتاب» والمشبه به «صديق»، وحُذفت الأداة ووجه الشبه، وهذا هو التشبيه البليغ.'}]},
+{n:'سؤال ثقافي',l:['سؤال','ثقافي'],i:'M0-24C-14-36-34-36-46-30V30C-34 24-14 24 0 36 14 24 34 24 46 30V-30C34-36 14-36 0-24V36',a:'اختاري الإجابة الصحيحة.',q:[
+{t:'متى يُحتفل باليوم العالمي للغة العربية؟',o:['١٨ ديسمبر','٢١ فبراير','٢١ مارس','٥ أكتوبر'],e:'في ١٨ ديسمبر ١٩٧٣ أقرّت الجمعية العامة للأمم المتحدة العربية لغةً رسمية. أما ٢١ فبراير فهو اليوم الدولي للغة الأم.'},
+{t:'من واضع علم العَروض؟',o:['الخليل بن أحمد الفراهيدي','سيبويه','الجاحظ','ابن جني'],e:'وضع الخليل بن أحمد علم العروض الذي تُعرف به أوزان الشعر، ويُنسب إليه معجم «العين».'},
+{t:'من مؤلف كتاب النحو الشهير المعروف باسم «الكتاب»؟',o:['سيبويه','الكسائي','الفرّاء','ابن مالك'],e:'ألّفه سيبويه، وهو من أقدم كتب النحو العربي التي وصلت إلينا وأهمها.'},
+{t:'من الشاعرة التي اشتهرت برثاء أخيها صخر؟',o:['الخنساء','ولّادة بنت المستكفي','ليلى الأخيلية','رابعة العدوية'],e:'الخنساء هي تُماضر بنت عمرو السُّلَمية، شاعرة مخضرمة عاشت في الجاهلية وأدركت الإسلام.'},
+{t:'من أول أديب عربي نال جائزة نوبل في الأدب؟',o:['نجيب محفوظ','طه حسين','توفيق الحكيم','جبران خليل جبران'],e:'نالها الروائي المصري نجيب محفوظ عام ١٩٨٨، ومن أشهر أعماله «الثلاثية».'},
+{t:'من نقل كتاب «كليلة ودمنة» إلى العربية؟',o:['ابن المقفع','الجاحظ','بديع الزمان الهمذاني','أبو الفرج الأصفهاني'],e:'نقله عبد الله بن المقفع عن الفارسية القديمة، وأصل كثير من حكاياته هندي.'}]}];
+
+const $=id=>document.getElementById(id),ar=n=>n===0?'صفر':n.toLocaleString('ar-EG'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const rnd=n=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return Math.floor(a[0]/2**32*n)};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const P=(r,d)=>{const t=(d-90)*Math.PI/180;return (550+r*Math.cos(t)).toFixed(1)+' '+(550+r*Math.sin(t)).toFixed(1)};
+const wedge=(r,d)=>`M550 550L${P(r,d-22.5)}A${r} ${r} 0 0 1 ${P(r,d+22.5)}Z`;
+
+// رسم العجلة: ثمانية قطاعات داخل نجمة ثمانية
+const F=['#0a4b38','#dfb049','#12805d','#f8ecc8'],T=['#f7e3a6','#07301f','#fff6d8','#07402f'],K=['#dcaa3c','#07402f','#f7d67c','#a87518'];
+const octa=(R,r)=>'M'+[...Array(16)].map((_,i)=>P(i%2?r:R,i*22.5)).join('L')+'Z';
+$('star').innerHTML=`<path d="${octa(548,478)}" fill="url(#g)"/><path d="${octa(532,468)}" fill="#07402f"/><circle cx="550" cy="550" r="488" fill="url(#g)"/><circle cx="550" cy="550" r="478" fill="#06382a"/>`
++[...Array(8)].map((_,i)=>i?`<circle cx="550" cy="38" r="9" fill="#dcaa3c" transform="rotate(${i*45} 550 550)"/>`:'').join('');
+$('disc').innerHTML=`<circle cx="550" cy="550" r="470" fill="url(#g)"/>`+C.map((c,i)=>`<path d="${wedge(440,i*45)}" fill="${F[i%4]}" stroke="#dcaa3c" stroke-width="5"/>
+<g transform="rotate(${i*45} 550 550)" fill="${T[i%4]}"><text x="550" y="192">${c.l[0]}</text><text x="550" y="246">${c.l[1]}</text><path class="ic" stroke="${K[i%4]}" d="${c.i}" transform="translate(550 324) scale(.82)"/></g>`).join('')
++[...Array(24)].map((_,i)=>{const[x,y]=P(455,i*15+7.5).split(' ');return`<circle cx="${x}" cy="${y}" r="10" fill="#06382a"/><circle cx="${x}" cy="${y}" r="7" fill="#fff6d8"/>`}).join('');
+$('win').setAttribute('d',wedge(440,0));
+{const s=(R,r)=>'M'+[...Array(16)].map((_,i)=>{const t=i*Math.PI/8,q=i%2?r:R;return(65+q*Math.cos(t)).toFixed(1)+' '+(65+q*Math.sin(t)).toFixed(1)}).join('L')+'Z';
+$('ptp').setAttribute('d',s(65,49.7)+s(34,26))}
+
+// الأصوات
+let ac,sound=true;try{sound=localStorage.getItem('dad-sound')!=='0'}catch{}
+const note=(f,at=0,d=.25,v=.14,type='triangle')=>{if(!sound||!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+const wake=()=>{if(sound)try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}};
+$('snd').setAttribute('aria-pressed',sound);
+$('snd').onclick=()=>{sound=!sound;$('snd').setAttribute('aria-pressed',sound);try{localStorage.setItem('dad-sound',sound?'1':'0')}catch{}wake();note(660)};
+
+// الحالة
+const fresh=len=>({len,score:0,streak:0,best:0,log:[],cur:null,done:false,angle:0,seen:[],recent:[]});
+let S=fresh(10),spinning=false;
+const full=()=>S.log.length>=S.len;
+function hud(){
+ $('pts').textContent=ar(S.score);$('stk').textContent=ar(S.streak);
+ $('rnd').textContent=ar(Math.min(S.log.length+(S.cur&&S.cur.pick!=null?0:1),S.len))+' من '+ar(S.len);
+ $('trail').innerHTML=[...Array(S.len)].map((_,i)=>`<li class="${S.log[i]?S.log[i].ok?'ok':'no':''}"></li>`).join('');
+ $('lens').hidden=spinning||S.log.length>0||!!S.cur;$('stop').hidden=spinning||!S.log.length||full();
+ $('spin').disabled=$('hub').disabled=spinning;
+ $('spin').textContent=spinning?'العجلة تدور…':full()?'اعرضي النتيجة':'أديري العجلة';
+ $('len'+S.len).checked=true}
+const turn=a=>$('rotor').style.transform=`rotate(${a}deg)`;
+
+// تنويع التحديات: لا يعود التحدي قبل ثلاث دورات أخرى، ولا يظهر أكثر من مرتين في أي عشر دورات متتالية
+const draw=h=>{const ok=C.map((_,i)=>i).filter(i=>!h.slice(-3).includes(i)&&h.slice(-9).filter(x=>x===i).length<2);return ok[rnd(ok.length)]};
+function spin(){
+ if(spinning||S.cur)return;if(full())return finish();
+ wake();spinning=true;$('say').textContent='';$('wheel').classList.remove('won');hud();
+ const c=draw(S.recent);S.recent=[...S.recent,c].slice(-10);
+ const r=rnd(1000)/1000,off=[-18+r*7,-4+r*8,11+r*7][rnd(3)]; // يبتعد التوقف عن المسامير
+ const from=S.angle,base=((-c*45+off-from)%360+360)%360,to=from+base+360*(6+rnd(3));
+ const land=()=>{S.angle=to%360;turn(S.angle);spinning=false;pick(c);hud();$('say').textContent='التحدي: '+C[c].n;$('wheel').classList.add('won');note(523);note(784,.12,.4);setTimeout(ask,calm.matches?300:950)};
+ if(calm.matches){turn(to);return setTimeout(land,300)}
+ // سحب خفيف إلى الخلف، ثم انطلاق سريع، ثم تباطؤ بالاحتكاك
+ const back=9,tb=380,D=6200+rnd(900),ta=.09,k=2.3,area=ta/2+(1-ta)/(k+1),span=to-from+back;
+ const ease=t=>(t<ta?t/2-ta/(2*Math.PI)*Math.sin(Math.PI*t/ta):ta/2+(1-ta)/(k+1)*(1-(1-(t-ta)/(1-ta))**(k+1)))/area;
+ let t0,last=from,flap=0,lt=0;
+ const step=now=>{t0??=now;const t=now-t0,dt=Math.min(50,t-lt);lt=t;
+  let a;if(t<tb){const u=t/tb;a=from-back*u*u*(3-2*u)}else a=from-back+span*ease(Math.min(1,(t-tb)/D));
+  const p=Math.floor((a-7.5)/15),q=Math.floor((last-7.5)/15);
+  if(p!==q){const v=Math.abs(a-last)/(dt||16);flap=(p>q?-1:1)*Math.min(26,13+v*18);note(1500+rnd(250),0,.035,.07,'square')}
+  flap*=Math.exp(-dt/75);$('flap').style.transform=`rotate(${flap}deg)`;
+  last=a;turn(a);
+  if(t<tb+D)requestAnimationFrame(step);else{$('flap').style.transform='';land()}};
+ requestAnimationFrame(step)}
+
+function pick(c){
+ const key=i=>c+'-'+i,all=C[c].q.map((_,i)=>i);
+ let pool=all.filter(i=>!S.seen.includes(key(i)));
+ if(!pool.length){S.seen=S.seen.filter(x=>!x.startsWith(c+'-'));pool=all}
+ const q=pool[rnd(pool.length)];S.seen.push(key(q));S.cur={c,q,order:mix([0,1,2,3]),pick:null}}
+
+const body=(q,fill)=>q.v?`${q.v[0]}<br>${q.v[1]} <span class="b">${fill||'&nbsp;'}</span><small>${q.by}</small>`:q.t.replace(/\[(.+?)\]/,'<mark>$1</mark>');
+function ask(){
+ const{c,q:i,order,pick}=S.cur,k=C[c],q=k.q[i];
+ $('cat').textContent=k.n;$('qic').innerHTML=`<path d="${k.i}"/>`;$('ask').textContent=q.a||k.a;
+ $('txt').className=q.v?'verse':'';$('txt').innerHTML=body(q);$('fb').hidden=true;
+ $('opts').innerHTML=order.map(o=>`<button type="button" data-o="${o}"><span>${q.o[o]}</span></button>`).join('');
+ if(!$('quiz').open)$('quiz').showModal();$('quiz').scrollTop=0;
+ if(pick!=null)reveal(false)}
+function answer(o){
+ const u=S.cur;if(!u||u.pick!=null)return;u.pick=o;const ok=o===0;
+ S.streak=ok?S.streak+1:0;S.best=Math.max(S.best,S.streak);u.gain=ok?10+(S.streak>=3?5:0):0;S.score+=u.gain;
+ S.log.push({c:u.c,q:u.q,ok,pick:o});wake();
+ if(ok)[523,659,784,1047].forEach((f,i)=>note(f,i*.09,.35));else{note(262,0,.3);note(208,.16,.45)}
+ reveal(ok);hud()}
+function reveal(party){
+ const u=S.cur,q=C[u.c].q[u.q],ok=u.pick===0;
+ for(const b of $('opts').children){const o=+b.dataset.o;b.disabled=true;
+  if(o===0){b.className='ok';b.insertAdjacentHTML('beforeend','<b>الصواب</b>')}else if(o===u.pick){b.className='no';b.insertAdjacentHTML('beforeend','<b>إجابتكِ</b>')}}
+ if(q.v)$('txt').innerHTML=body(q,q.o[0]);
+ $('fb').className=ok?'':'bad';$('fbt').textContent=ok?(u.gain>10?`أحسنتِ! ${ar(10)} نقاط، و${ar(5)} إضافية للإجابات المتتالية`:`أحسنتِ! كسبتِ ${ar(10)} نقاط`):'ليست هذه الإجابة الصحيحة';
+ $('fbx').textContent=q.e;$('next').textContent=full()?'اعرضي النتيجة':'عودي إلى العجلة';$('fb').hidden=false;
+ $('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});
+ if(party)burst($('quiz'))}
+function burst(el){if(calm.matches)return;for(let i=0;i<34;i++){const s=document.createElement('i');s.className='spark';if(i%3==0)s.style.background='#f7e3a6';if(i%3==1)s.style.background='#17a074';el.append(s);
+ const x=(Math.random()-.5)*innerWidth*.95,y=-Math.random()*320;
+ s.animate([{transform:'translate(0,0) rotate(45deg)',opacity:1},{transform:`translate(${x*.8}px,${y}px) rotate(260deg)`,opacity:1,offset:.45,easing:'ease-in'},{transform:`translate(${x}px,${y+innerHeight*.75}px) rotate(700deg)`,opacity:0}],{duration:1500+Math.random()*900,easing:'ease-out'}).onfinish=()=>s.remove()}}
+
+function finish(){
+ S.done=true;S.cur=null;hud();const n=S.log.length,g=S.log.filter(x=>x.ok).length,r=g/n;
+ const[h,m]=r>=.9?['أميرة الضاد','أداء باهر! لغتكِ متينة ومعرفتكِ واسعة.']:r>=.7?['فارسة البيان','أداء رائع، وبقي القليل لتبلغي القمة.']:r>=.5?['صديقة العربية','بداية طيبة. راجعي الشروح ثم عودي إلى العجلة.']:['باحثة عن الدرر','كل خطأ درس جديد. اقرئي الشروح وحاولي مرة أخرى.'];
+ $('sum').innerHTML=`<strong>${ar(S.score)}</strong><div><h2 id="ttl">${h}</h2><p>${m}</p><p>الإجابات الصحيحة: ${ar(g)} من ${ar(n)}. أطول سلسلة متتالية: ${ar(S.best)}.</p></div>`;
+ $('bars').innerHTML=C.map((k,c)=>{const a=S.log.filter(x=>x.c===c),y=a.filter(x=>x.ok).length;return a.length?`<div class="bar"><span>${k.n}</span><i><b style="width:${y/a.length*100}%"></b></i><span>${ar(y)} من ${ar(a.length)}</span></div>`:''}).join('');
+ const bad=S.log.filter(x=>!x.ok);$('rev').hidden=!bad.length;
+ $('miss').innerHTML=bad.map(x=>{const k=C[x.c],q=k.q[x.q];return`<div class="miss"><p>${q.a||k.a}</p><q>${q.v?q.v[0]+'<br>'+q.v[1]+' …':q.t.replace(/[\[\]]/g,'')}</q><p>الصواب: <strong>${q.o[0]}</strong></p><p>${q.e}</p></div>`}).join('');
+ $('end').showModal();$('end').scrollTop=0;[392,523,659,784,1047].forEach((f,i)=>note(f,i*.13,.5));if(r>=.5)burst($('end'))}
+
+$('spin').onclick=$('hub').onclick=spin;$('stop').onclick=finish;
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.o)};
+$('next').onclick=()=>{S.cur=null;$('quiz').close();hud();$('say').textContent='';if(full())finish();else $('spin').focus()};
+$('again').onclick=()=>{const{len,seen,angle,recent}=S;S={...fresh(len),seen,angle,recent};$('end').close();$('say').textContent='';hud();$('spin').focus()};
+$('lens').onchange=e=>{S.len=+e.target.value;hud()};
+for(const d of[$('quiz'),$('end')]){d.oncancel=e=>e.preventDefault();d.onkeydown=e=>{if(e.key==='Escape')e.preventDefault()}}
+const start=d=>{if(d&&d.S)S={...fresh(10),...d.S};turn(S.angle);hud();if(S.done)finish();else if(S.cur)ask()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>

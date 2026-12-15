@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>من ضيّع الحرف؟</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="لعبة ألغاز عربية: أعد الحرف الضائع إلى كلمته، واكتشف كيف يغيّر حرفٌ واحدٌ المعنى كلّه.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main id="home" class="screen">
+  <div class="corners" aria-hidden="true"></div>
+  <div id="drift" aria-hidden="true"></div>
+  <div class="medal">
+    <div id="homeArt" aria-hidden="true"></div>
+    <h1 class="gold">من ضيّع<br>الحرف؟</h1>
+  </div>
+  <p class="lead">هربت الحروف من كتابها! أعد كلّ حرفٍ إلى كلمته، وانظر كيف يقلب حرفٌ واحدٌ المعنى كلّه.</p>
+  <button id="start" class="primary">افتح الكتاب</button>
+</main>
+
+<main id="levels" class="screen" hidden>
+  <header class="bar"><button id="toHome" class="ghost">الغلاف</button></header>
+  <h2 tabindex="-1">اختر كتابك</h2>
+  <p class="lead">في كلّ كتابٍ ثماني كلماتٍ ضاع منها حرف.</p>
+  <div id="books"></div>
+</main>
+
+<main id="play" class="screen" hidden>
+  <header class="bar">
+    <button id="quit" class="ghost">خروج</button>
+    <ol id="progress"></ol>
+    <p id="score"><span>النقاط</span> <b id="points">٠</b></p>
+    <button id="sound" class="ghost icon" aria-pressed="true" aria-label="الصوت">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z" fill="currentColor"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg>
+    </button>
+  </header>
+  <section class="clue">
+    <p id="how"></p>
+    <p id="clue" tabindex="-1"></p>
+  </section>
+  <section id="stage">
+    <div id="stageArt" aria-hidden="true"></div>
+    <div id="word"></div>
+  </section>
+  <div id="tiles" role="group" aria-label="الحروف المتاحة"></div>
+  <p id="note" role="status"></p>
+  <section id="lesson" hidden></section>
+</main>
+
+<main id="results" class="screen" hidden>
+  <div class="corners" aria-hidden="true"></div>
+  <div class="medal small">
+    <div id="endArt" aria-hidden="true"></div>
+    <p class="gold" id="endScore"></p>
+  </div>
+  <h2 id="endTitle" tabindex="-1"></h2>
+  <p class="lead" id="endText"></p>
+  <div id="endButtons"></div>
+  <section id="review"></section>
+</main>
+
+<dialog id="ask">
+  <p>أتريد الخروج؟ ستضيع نقاط هذه الجولة.</p>
+  <button id="stay" class="primary">أكمل اللعب</button>
+  <button id="leave" class="plain">اخرج</button>
+</dialog>
+
+<script src="js/words.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
