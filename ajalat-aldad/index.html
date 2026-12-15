@@ -23,6 +23,7 @@ main{min-height:100%;display:grid;gap:12px 28px;padding:14px 16px 20px;justify-i
 grid-template:"head" "stats" "wheel" "play" / minmax(0,1fr)}
 header{grid-area:head;width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 h1{margin:0;font:700 clamp(38px,9vw,50px)/1.25 var(--ruqaa);color:var(--pale)}
+#day{display:block;font-size:17px;line-height:1.5;color:#fff}
 header p{display:none}
 #snd{flex:none;width:48px;height:48px;padding:11px;background:#0006;border:1px solid #dcaa3c88;border-radius:50%;color:var(--pale)}
 #snd svg{display:block;width:100%}
@@ -38,7 +39,7 @@ dl div:first-child dd{color:var(--pale)}
 #trail .ok{background:var(--gold);border-color:var(--pale)}
 #trail .no{background:#04291f;border-color:#ff9c8a}
 /* العجلة */
-#wheel{grid-area:wheel;position:relative;width:min(calc(100vw - 16px),max(300px,calc(100dvh - 372px)),680px);aspect-ratio:1;direction:ltr;overflow:clip}
+#wheel{grid-area:wheel;position:relative;width:min(calc(100vw - 16px),max(300px,calc(100dvh - 398px)),680px);aspect-ratio:1;direction:ltr;overflow:clip}
 #wheel svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #rotor{position:absolute;inset:0;pointer-events:none;will-change:transform}
 #rotor text{font:700 41px var(--ui);text-anchor:middle;direction:rtl}
@@ -68,6 +69,7 @@ main{grid-template:"head wheel stats" auto "play wheel stats" auto / minmax(0,1f
 #wheel{width:min(calc(100dvh - 44px),54vw,900px)}
 header{align-self:end;flex-direction:column;align-items:stretch;max-width:320px;gap:6px}
 h1{font-size:clamp(50px,5vw,76px)}
+#day{font-size:clamp(17px,1.45vw,26px);margin-bottom:8px;text-wrap:balance}
 header p{display:block;margin:10px 0 0;font-size:17px}
 #snd{position:fixed;top:22px;left:22px}
 #play{align-self:start;max-width:320px}
@@ -124,7 +126,7 @@ dialog::backdrop{background:none}
 <div id="sky" aria-hidden="true"><svg><defs><pattern id="pt" width="130" height="130" patternUnits="userSpaceOnUse"><path id="ptp" fill="none" stroke="#f7e3a6" stroke-width="1.6"/></pattern></defs><rect width="100%" height="100%" fill="url(#pt)"/></svg></div>
 <main id="game">
 <header>
-<div><h1>عجلة الضاد</h1><p>أديري العجلة، واقبلي التحدي الذي تختاره لكِ، واجمعي النقاط بإجاباتكِ الصحيحة.</p></div>
+<div><strong id="day">اليوم العالمي للغة العربية</strong><h1>عجلة الضاد</h1><p>أديري العجلة، واقبلي التحدي الذي تختاره لكِ، واجمعي النقاط بإجاباتكِ الصحيحة.</p></div>
 <button id="snd" type="button" aria-pressed="true" aria-label="المؤثرات الصوتية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button>
 </header>
 <section id="stats" aria-label="النتيجة الحالية">
