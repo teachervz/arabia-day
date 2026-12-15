@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>أولمبياد الخط العربي والزخرفة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="معرض رقمي تفاعلي للخط العربي بملء الشاشة: خمس قاعات للثلث والديواني والنسخ والرقعة والكوفي بنماذج تاريخية أصيلة، ومرسم لتكوين لوحة، ومعرض لأعمال الطلاب.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main id="stage">
+<section class="room" id="hero" data-nav="البداية" aria-labelledby="heroT">
+  <div class="words">
+    <h1 id="heroT" tabindex="-1">أولمبياد الخط العربي والزخرفة</h1>
+    <p>خمس قاعات لخمسة خطوط، في كلٍّ منها أثرٌ أصيل مكتوب بخط اليد. وبعدها مرسمٌ لتكوين لوحة، وجدارٌ لأعمال الطلاب.</p>
+    <p class="go"><a class="btn" href="#thuluth">دخول القاعات</a><a class="btn line" href="#studio">إلى المرسم</a></p>
+  </div>
+  <figure>
+    <div class="frame"><button class="zoom" data-src="images/panel-hashim.jpg" aria-label="تكبير لوحة هاشم"><img src="images/panel-hashim.jpg" width="1300" height="1855" alt="لوحة بخط الثلث الجلي المذهّب على أرضية خضراء، مركّبة على هيئة غطاء رأس فوق منضدة مذهّبة"></button></div>
+    <figcaption><span class="tag" data-k="a"></span> لوحة الطريقة السنبلية بالثلث الجلي، كتبها هاشم. الدولة العثمانية، أوائل القرن التاسع عشر الميلادي. متحف صدبرك هانم، إسطنبول.</figcaption>
+  </figure>
+</section>
+
+<section class="room" id="key" data-nav="الدليل" aria-labelledby="keyT">
+  <header>
+    <h2 id="keyT" tabindex="-1">ما الأصيل وما المحاكاة؟</h2>
+    <p class="lead">الخط العربي فنٌّ تكتبه اليد، وما يكتبه الحاسوب حروفٌ طباعية مهما أُتقنت. لذلك يحمل كلّ نموذج في المعرض واحدةً من ثلاث علامات.</p>
+  </header>
+  <ul>
+    <li><div class="show hand" role="img" aria-label="سطر ثلث مكتوب بالقلم والحبر"></div><span class="tag" data-k="a"></span><p>صورة عملٍ كتبه إنسانٌ بالقلم والحبر، مع مصدره وتاريخه. هذا هو المرجع.</p></li>
+    <li><div class="show" style="font-family:'Aref Ruqaa',Amiri,serif">الرقعة</div><span class="tag" data-k="t"></span><p>خطٌّ حاسوبي درس مصمّمه قواعد النوع وبناه عليها. يصحّ للقراءة والطباعة، ولا يغني عن يد الخطّاط.</p></li>
+    <li><div class="show" style="font-family:'Layla Thuluth',Amiri,serif">الثلث</div><span class="tag" data-k="s"></span><p>خطٌّ حاسوبي يعطي انطباعًا عن النوع، ولا تنطبق عليه موازينه. لا يُتّخذ نموذجًا للتعلّم.</p></li>
+  </ul>
+</section>
+
+<section class="room" id="compare" data-nav="المقارنة" aria-labelledby="cmpT">
+  <header>
+    <h2 id="cmpT" tabindex="-1">كلمة واحدة بخمسة خطوط</h2>
+    <div id="cmpWords" class="chips" role="group" aria-label="الكلمة المعروضة"></div>
+  </header>
+  <div id="cmpRow"></div>
+</section>
+
+<section class="room" id="studio" data-nav="المرسم" aria-labelledby="stT">
+  <div class="easel">
+    <div class="frame"><canvas id="art" role="img" aria-label="معاينة اللوحة"></canvas></div>
+    <p id="kind"></p>
+    <div class="acts">
+      <button id="save" class="btn">تنزيل اللوحة</button>
+      <button id="print" class="btn line">طباعة</button>
+      <button id="hang" class="btn line">تعليق في معرض الطلاب</button>
+    </div>
+  </div>
+  <form id="tools" data-tabs>
+    <h2 id="stT" tabindex="-1">المرسم</h2>
+    <div class="tabs" role="tablist" aria-label="أدوات المرسم">
+      <button type="button" role="tab">العبارة والخط</button>
+      <button type="button" role="tab">الألوان</button>
+      <button type="button" role="tab">الإطار والزخرفة</button>
+      <button type="button" role="tab">الشكل والحجم</button>
+    </div>
+    <div class="panels">
+      <div role="tabpanel">
+        <div class="field">
+          <label for="text">العبارة</label>
+          <textarea id="text" rows="2" maxlength="90" autocomplete="off" aria-describedby="textNote"></textarea>
+          <p id="textNote" class="hint" role="status"></p>
+          <div id="phrases" class="chips" role="group" aria-label="عبارات مقترحة"></div>
+        </div>
+        <fieldset id="fStyle"><legend>الخط</legend></fieldset>
+      </div>
+      <div role="tabpanel">
+        <fieldset id="fInk"><legend>لون الكتابة</legend></fieldset>
+        <fieldset id="fBg"><legend>لون الخلفية</legend></fieldset>
+        <fieldset id="fDeco"><legend>لون الزخرفة والإطار</legend></fieldset>
+        <p id="contrast" class="hint" role="status"></p>
+      </div>
+      <div role="tabpanel">
+        <fieldset id="fBorder"><legend>الإطار الزخرفي</legend></fieldset>
+        <fieldset id="fOrn"><legend>الزخرفة الهندسية</legend></fieldset>
+      </div>
+      <div role="tabpanel">
+        <fieldset id="fShape"><legend>شكل اللوحة</legend></fieldset>
+        <div class="field"><label for="size">حجم الكتابة</label><input id="size" type="range" min="50" max="100" step="5"></div>
+        <button type="button" id="reset" class="plain">إعادة اللوحة إلى بدايتها</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<section class="room" id="gallery" data-nav="أعمال الطلاب" aria-labelledby="gaT">
+  <header>
+    <div>
+      <h2 id="gaT" tabindex="-1">معرض أعمال الطلاب</h2>
+      <p class="lead">تُحفظ الأعمال والأسماء في متصفح هذا الجهاز وحده، ولا تُرسل إلى أيّ جهة.</p>
+    </div>
+    <p class="go"><button id="open" class="btn">إضافة عمل</button><button id="printAll" class="btn line" hidden>طباعة المعرض كاملًا</button></p>
+  </header>
+  <div id="wall"></div>
+  <div id="pager" hidden><button class="btn line" data-p="-1">الأعمال السابقة</button><span role="status"></span><button class="btn line" data-p="1">الأعمال التالية</button></div>
+</section>
+
+<section class="room" id="sources" data-nav="المصادر" aria-labelledby="srT">
+  <h2 id="srT" tabindex="-1">المصادر والحقوق</h2>
+  <div id="credits"></div>
+</section>
+</main>
+
+<nav id="bar" aria-label="التنقل في المعرض">
+  <button id="prev" class="step">السابق</button>
+  <div id="rooms"></div>
+  <button id="next" class="step">التالي</button>
+  <button id="full" aria-pressed="false">ملء الشاشة</button>
+</nav>
+
+<dialog id="addBox" aria-labelledby="addT">
+  <form id="add">
+    <h2 id="addT">إضافة عمل</h2>
+    <label id="drop" for="file">
+      <img id="peek" alt="" hidden>
+      <span id="dropText"><b>اختيار صورة العمل</b><br>أو إفلاتها هنا</span>
+      <input id="file" type="file" accept="image/*">
+    </label>
+    <div class="rows">
+      <div class="field"><label for="who">اسم الطالب أو الطالبة</label><input id="who" type="text" maxlength="60" autocomplete="off"></div>
+      <div class="field"><label for="what">عنوان العمل (اختياري)</label><input id="what" type="text" maxlength="80" autocomplete="off"></div>
+      <div class="field"><label for="which">نوع الخط</label><select id="which"></select></div>
+      <p id="addNote" class="hint" role="status"></p>
+      <p class="go"><button class="btn" type="submit">إضافة إلى المعرض</button><button class="btn line" type="button" id="addClose">إلغاء</button></p>
+    </div>
+  </form>
+</dialog>
+<dialog id="view" aria-label="تكبير الصورة">
+  <div class="top"><button id="vZoom">الحجم الكامل</button><button id="vClose">إغلاق</button></div>
+  <div class="pan"><img id="vImg" alt=""></div>
+</dialog>
+<div id="toast" role="status" hidden><span></span><button>تراجع</button></div>
+<div id="sheet" aria-hidden="true"></div>
+
+<script src="js/styles.js"></script>
+<script src="js/ornament.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

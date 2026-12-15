@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ركن عربي أنا</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="معرض ثقافي رقمي يحتفي باللغة العربية في فضاء نجدي: خمس قاعات تفاعلية وإطار صور احتفالي.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav aria-label="قاعات المعرض">
+  <a href="#home">البهو</a>
+  <a href="#identity">لغتي هويتي</a>
+  <a href="#letters">جمال الحروف</a>
+  <a href="#history">عبر التاريخ</a>
+  <a href="#life">في حياتنا</a>
+  <a href="#messages">رسائل اعتزاز</a>
+  <a href="#photo">إطار الصور</a>
+</nav>
+
+<header id="home">
+  <div id="skyline" aria-hidden="true"></div>
+  <div id="facade">
+    <div id="furjat" aria-hidden="true"></div>
+    <h1>ركن عربي أنا</h1>
+    <p>معرضٌ يحتفي بلغة الضاد بين جدران الطين النجدي. خلف كلّ بابٍ قاعة، والدخول بلمسة.</p>
+    <div id="doors"></div>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
+</header>
+
+<main>
+
+<section id="identity">
+  <div class="wrap split">
+    <div>
+      <h2 tabindex="-1">لغتي هويتي</h2>
+      <p>الكلمة العربية كالنخلة: جذرٌ ثابتٌ من ثلاثة أحرفٍ في الغالب، تتفرّع منه كلماتٌ يجمعها نسبٌ واحد. ومن عرف الجذر عرف العائلة كلّها.</p>
+      <p class="label" id="rootsLabel">اختيار الجذر</p>
+      <div id="roots" class="choices" role="group" aria-labelledby="rootsLabel"></div>
+      <div id="rootNote" role="status"></div>
+    </div>
+    <div id="palm"></div>
+  </div>
+
+  <div class="verse">
+    <div class="wrap">
+      <blockquote id="verse" aria-live="polite"></blockquote>
+      <button id="nextVerse">بيتٌ آخر</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h3>مكانةٌ لها أرقام</h3>
+    <dl id="figures"></dl>
+    <p class="law">«المملكة العربية السعودية دولةٌ عربيةٌ إسلامية… ولغتها هي اللغة العربية»
+      <small>من المادة الأولى في النظام الأساسي للحكم</small></p>
+  </div>
+</section>
+
+<div class="sadu" aria-hidden="true"></div>
+
+<section id="letters">
+  <div class="wrap">
+    <h2 tabindex="-1">جمال الحروف العربية</h2>
+    <p>ثمانيةٌ وعشرون حرفًا، لكلٍّ منها هيئةٌ في أول الكلمة ووسطها وآخرها، وروحٌ تتبدّل من خطٍّ إلى خط. ومع كلّ حرفٍ كلمةٌ من تراثنا.</p>
+    <div class="split">
+      <div id="stage">
+        <div id="fonts" class="choices" role="group" aria-label="نوع الخط"></div>
+        <div id="big"><span id="glyph"></span></div>
+        <p id="fontNote"></p>
+      </div>
+      <div>
+        <div id="alphabet" role="group" aria-label="الحروف الهجائية"></div>
+        <div id="letterInfo" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="history">
+  <div class="wrap">
+    <h2 tabindex="-1">العربية عبر التاريخ</h2>
+    <p>من نقشٍ على صخور العُلا إلى منبر الأمم المتحدة. عشر ورقاتٍ من مخطوطٍ واحد، تُقلَّب من اليمين إلى اليسار.</p>
+    <div class="turn">
+      <button id="prevLeaf">الورقة السابقة</button>
+      <button id="nextLeaf">الورقة التالية</button>
+      <span id="leafNo" role="status"></span>
+    </div>
+  </div>
+  <div id="leaves" tabindex="0" aria-label="ورقات التاريخ"></div>
+  <div class="wrap">
+    <div id="script">
+      <div>
+        <h3>كيف اكتملت الكتابة؟</h3>
+        <div id="steps" class="choices" role="group" aria-label="مراحل الكتابة"></div>
+        <p id="stepNote" role="status"></p>
+      </div>
+      <p id="sample"></p>
+    </div>
+  </div>
+</section>
+
+<section id="life">
+  <div class="wrap">
+    <h2 tabindex="-1">العربية في حياتنا</h2>
+    <p>في المجلس النجدي كلّ شيءٍ له اسم، ولكلّ اسمٍ حكاية. لمسُ اسمٍ في الصورة يكشف حكايته.<span class="swipe"> وللصورة بقيّةٌ تظهر بالسحب.</span></p>
+  </div>
+  <div class="scroll"><div id="majlis"></div></div>
+  <div class="wrap">
+    <div id="thing" role="status"></div>
+    <div class="split even">
+      <div>
+        <h3>لها في العربية اسم</h3>
+        <p>كلماتٌ دخيلةٌ نسمعها كلّ يوم، وبديلها العربيّ خلف البطاقة.</p>
+        <div id="swaps"></div>
+      </div>
+      <div>
+        <h3>كلماتٌ عربيةٌ سافرت</h3>
+        <p>هكذا تُنطق اليوم في لغاتٍ أخرى.</p>
+        <ul id="travel"></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sadu" aria-hidden="true"></div>
+
+<section id="messages">
+  <div class="wrap">
+    <h2 tabindex="-1">رسائل اعتزاز باللغة</h2>
+    <p>جدارٌ من خيوط السدو ينتظر رسائل الزوّار.</p>
+    <div class="split">
+      <form id="write">
+        <label for="msg">رسالتي إلى العربية</label>
+        <textarea id="msg" maxlength="140" rows="4" required placeholder="يا لغتي…"></textarea>
+        <label for="who">الاسم</label>
+        <input id="who" maxlength="30" autocomplete="off" placeholder="اختياري">
+        <fieldset id="threads"><legend>لون الخيط</legend></fieldset>
+        <button class="primary">تعليق الرسالة على الجدار</button>
+        <p id="wallNote" role="status">تُحفظ الرسائل في هذا الجهاز وحده.</p>
+      </form>
+      <div id="wall"></div>
+    </div>
+  </div>
+</section>
+
+<section id="photo">
+  <div class="wrap split">
+    <div id="easel">
+      <canvas id="card" width="1080" height="1350" role="img" aria-label="معاينة الصورة داخل الإطار"></canvas>
+    </div>
+    <form id="studio">
+      <h2 tabindex="-1">إطار الصور</h2>
+      <p>صورةٌ تذكاريةٌ من الركن بعبارة احتفاءٍ من اختيار الزائر. تبقى الصورة في هذا الجهاز ولا تُرسل إلى أيّ مكان.</p>
+      <div class="row">
+        <label class="btn primary" for="file">اختيار صورة</label>
+        <input id="file" type="file" accept="image/*">
+        <button type="button" id="camera">التقاط بالكاميرا</button>
+      </div>
+      <p id="photoNote" role="status"></p>
+      <div id="zoomRow" hidden>
+        <label for="zoom">تقريب الصورة، وسحبها باللمس يغيّر موضعها</label>
+        <input id="zoom" type="range" min="1" max="3" step="0.01" value="1">
+      </div>
+      <p class="label" id="framesLabel">الإطار</p>
+      <div id="frames" class="choices" role="group" aria-labelledby="framesLabel"></div>
+      <label for="text">عبارة الاحتفاء</label>
+      <textarea id="text" maxlength="80" rows="2"></textarea>
+      <div id="ideas" class="choices" role="group" aria-label="عبارات مقترحة"></div>
+      <label for="name">الاسم أو المدرسة</label>
+      <input id="name" maxlength="40" autocomplete="off" placeholder="اختياري">
+      <div class="row">
+        <button type="button" id="save" class="primary">حفظ الصورة</button>
+        <button type="button" id="print">طباعة</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p class="end">عربيٌّ أنا</p>
+  <p>ركنٌ ثقافيٌّ للاحتفاء باليوم العالمي للغة العربية، الثامن عشر من ديسمبر.</p>
+  <a href="#home">العودة إلى البهو</a>
+</footer>
+
+<dialog id="shot">
+  <video id="video" autoplay playsinline muted></video>
+  <div class="row">
+    <button id="snap" class="primary">التقاط</button>
+    <button id="closeShot">إغلاق</button>
+  </div>
+</dialog>
+<img id="paper" alt="">
+
+<script src="js/data.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

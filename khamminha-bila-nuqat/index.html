@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خَمِّنْهَا بِلا نُقَط</title>
+<meta name="description" content="هل تستطيع قراءة العربية عندما تختفي نقاطها؟ لعبة تحدٍّ فردية أو بين لاعبين أو مجموعتين.">
+<meta name="claude:search" content="لعبة عربية تعرض بيت شعر أو مثلًا أو قولًا شهيرًا بحروف بلا نقاط، وعلى اللاعب كتابة العبارة الأصلية قبل انتهاء الوقت. فيها أسئلة متتالية، ومنافسة بين لاعبين أو مجموعتين، ولوحة تحكم لإضافة العبارات وتعديل النقاط. Arabic no-dots guessing quiz game in emerald and gold.">
+<meta name="theme-color" content="#123D32">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="welcome">
+
+<nav class="tools" aria-label="أدوات العرض">
+  <button type="button" class="tool" id="btnTeacher" aria-label="لوحة التحكم" title="لوحة التحكم (T)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></svg><span>لوحة التحكم</span></button>
+  <button type="button" class="tool icon" id="btnMute" aria-pressed="false" aria-label="كتم الصوت" title="كتم الصوت (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z"/><path class="on" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <button type="button" class="tool icon" id="btnFull" aria-label="ملء الشاشة" title="ملء الشاشة (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+</nav>
+
+<!-- شاشة الترحيب -->
+<main class="screen welcome" id="welcome">
+  <section class="hero">
+    <h1 class="title" id="heroTitle" aria-label="خمنها بلا نقط"></h1>
+    <p class="subtitle">تحدي الذكاء وسرعة القراءة</p>
+    <p class="lead">بيت شعر أو حكمة أو قول شهير.. لكن أين اختفت النقاط؟</p>
+  </section>
+  <form class="setup" id="setupForm" autocomplete="off">
+    <fieldset class="seg"><legend>نمط اللعب</legend><div data-seg="mode"></div></fieldset>
+    <div class="names" id="names">
+      <label class="field"><span></span><input id="name0" maxlength="18" placeholder="اكتب الاسم"></label>
+      <label class="field"><span></span><input id="name1" maxlength="18" placeholder="اكتب الاسم"></label>
+    </div>
+    <fieldset class="seg"><legend>نوع العبارات</legend><div data-seg="category"></div></fieldset>
+    <div class="duo">
+      <fieldset class="seg"><legend>مستوى الصعوبة</legend><div data-seg="level"></div></fieldset>
+      <fieldset class="seg"><legend id="roundsLegend"></legend><div data-seg="rounds"></div></fieldset>
+    </div>
+    <fieldset class="seg" id="orderField"><legend>ترتيب الأسئلة</legend><div data-seg="order"></div></fieldset>
+    <button class="btn primary big" id="btnStart">ابدأ التحدي</button>
+    <p class="fine" id="modeHint"></p>
+  </form>
+</main>
+
+<!-- شاشة التحدي -->
+<main class="screen game" id="game">
+  <header class="board">
+    <div class="player" id="p0"><span class="turn">الدور الآن</span><span class="pname"></span><span class="points"><span>النقاط</span> <b class="score" aria-live="polite"></b></span></div>
+    <div class="clock">
+      <div class="dial" id="dial" role="timer" aria-label="الوقت المتبقي">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="53"/><circle class="arc" id="arc" cx="60" cy="60" r="53" pathLength="100"/></svg>
+        <span id="secs"></span>
+      </div>
+      <span class="round" id="roundLabel"></span>
+    </div>
+    <div class="player" id="p1"><span class="turn">الدور الآن</span><span class="pname"></span><span class="points"><span>النقاط</span> <b class="score" aria-live="polite"></b></span></div>
+  </header>
+
+  <section class="stage">
+    <div class="heading"><h2 id="turnLabel"></h2><span class="tag" id="catLabel"></span></div>
+    <div class="folio" id="folio"><i></i><i></i><i></i><i></i><div class="phrase" id="phrase"></div></div>
+    <div class="desk" id="desk"></div>
+  </section>
+</main>
+
+<!-- شاشة النتائج -->
+<main class="screen results" id="results">
+  <p class="over">انتهى التحدي!</p>
+  <h2 class="winner" id="winner"></h2>
+  <p class="verdict" id="verdict"></p>
+  <div class="finals" id="finals"></div>
+  <div class="row">
+    <button type="button" class="btn primary" id="btnReplay">إعادة اللعب</button>
+    <button type="button" class="btn" id="btnNew">تحدٍ جديد</button>
+    <button type="button" class="btn" id="btnAnswers">عرض الإجابات</button>
+  </div>
+</main>
+
+<canvas id="gold" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dlgTeacher" class="sheet" aria-labelledby="tTitle">
+  <header><h2 id="tTitle">لوحة التحكم</h2><button type="button" class="close" data-close aria-label="إغلاق">×</button></header>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="match">المباراة</button>
+    <button type="button" role="tab" data-tab="settings">الإعدادات</button>
+    <button type="button" role="tab" data-tab="bank">العبارات</button>
+    <button type="button" role="tab" data-tab="help">طريقة اللعب</button>
+  </div>
+  <div class="pane" id="pane" role="tabpanel"></div>
+</dialog>
+
+<dialog id="dlgAnswers" class="sheet" aria-labelledby="aTitle">
+  <header><h2 id="aTitle">إجابات التحدي</h2><button type="button" class="close" data-close aria-label="إغلاق">×</button></header>
+  <div class="pane" id="answersPane"></div>
+</dialog>
+
+<dialog id="dlgConfirm" class="sheet small" aria-labelledby="cText">
+  <p id="cText"></p>
+  <div class="row"><button type="button" class="btn primary" id="cYes"></button><button type="button" class="btn" data-close>تراجع</button></div>
+</dialog>
+
+<noscript>تحتاج هذه اللعبة إلى تفعيل جافاسكربت في المتصفح.</noscript>
+<script src="script.js"></script>
+</body>
+</html>
